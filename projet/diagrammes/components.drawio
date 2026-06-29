@@ -1,0 +1,110 @@
+<mxfile host="app.diagrams.net" agent="OpenCode" version="24.0.2">
+  <diagram name="Composants" id="components">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- === Conteneur Laravel === -->
+        <mxCell id="laravel" value="&lt;b&gt;Application Laravel 12&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fontSize=14;fontStyle=1;verticalAlign=top;align=center;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="20" y="40" width="1060" height="840" as="geometry" />
+        </mxCell>
+
+        <!-- === Composant : Routes === -->
+        <mxCell id="comp-routes" value="&lt;b&gt;Routes (web.php)&lt;/b&gt;&lt;hr&gt;Définit les endpoints&lt;br&gt;- Publics&lt;br&gt;- Authentifiés (candidat)&lt;br&gt- Admin (middleware admin)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;overflow=hidden;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="50" y="80" width="160" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- === Composant : Middleware === -->
+        <mxCell id="comp-mw" value="&lt;b&gt;Middleware&lt;/b&gt;&lt;hr&gt;&lt;b&gt;IsAdmin&lt;/b&gt; : vérifie rôle admin&lt;br&gt;&lt;b&gt;SetLocale&lt;/b&gt; : définit la langue&lt;br&gt;depuis la session" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;overflow=hidden;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="300" y="80" width="160" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- === Composant : Controllers === -->
+        <mxCell id="comp-ctrl" value="&lt;b&gt;Controllers&lt;/b&gt;&lt;hr&gt;&lt;b&gt;Auth :&lt;/b&gt; AuthController&lt;br&gt;&lt;b&gt;Public :&lt;/b&gt; PublicController&lt;br&gt;&lt;b&gt;Candidat :&lt;/b&gt; CandidateDashboardController,&lt;br&gt;  ProjectController, DocumentController,&lt;br&gt;  MessageController&lt;br&gt;&lt;b&gt;Admin :&lt;/b&gt; AdminDashboardController,&lt;br&gt;  CandidateController, TrainingController&lt;br&gt;&lt;b&gt;Autre :&lt;/b&gt; LocaleController,&lt;br&gt;  AttendanceController, ProgramController" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;overflow=hidden;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="550" y="80" width="220" height="200" as="geometry" />
+        </mxColl>
+
+        <!-- === Composant : Views (Blade) === -->
+        <mxCell id="comp-views" value="&lt;b&gt;Views (Blade)&lt;/b&gt;&lt;hr&gt;&lt;b&gt;Layouts :&lt;/b&gt; public, dashboard&lt;br&gt;&lt;b&gt;Public :&lt;/b&gt; home, about, programs&lt;br&gt;&lt;b&gt;Auth :&lt;/b&gt; login, register&lt;br&gt;&lt;b&gt;Candidat :&lt;/b&gt; dashboard, project,&lt;br&gt;  documents, messages, feedback,&lt;br&gt;  formations, candidature, profile,&lt;br&gt;  print-fiche, programs&lt;br&gt;&lt;b&gt;Admin :&lt;/b&gt; dashboard, statistics,&lt;br&gt;  candidates (index, show, edit),&lt;br&gt;  trainings (index, show, create,&lt;br&gt;  assign, qrcodes)&lt;br&gt;&lt;b&gt;Attendances :&lt;/b&gt; scan, success, error" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;overflow=hidden;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="50" y="260" width="240" height="260" as="geometry" />
+        </mxCell>
+
+        <!-- === Composant : Models === -->
+        <mxCell id="comp-models" value="&lt;b&gt;Models (10)&lt;/b&gt;&lt;hr&gt;User, Candidature, Program,&lt;br&gt;Training, TrainingSession,&lt;br&gt;Attendance, Document, Message,&lt;br&gt;Feedback, CandidatureTraining&lt;br&gt;(pivot)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;overflow=hidden;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="850" y="80" width="190" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- === Composant : Database === -->
+        <mxCell id="comp-db" value="&lt;b&gt;Base de Données&lt;/b&gt;&lt;hr&gt;SQLite (dev) / MySQL (prod)&lt;br&gt;10 tables + migrations" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;overflow=hidden;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="850" y="260" width="190" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- === Composant : Lang/Assets === -->
+        <mxCell id="comp-lang" value="&lt;b&gt;Localisation&lt;/b&gt;&lt;hr&gt;fr.json (307 clés)&lt;br&gt;en.json, ar.json&lt;br&gt;RTL support pour arabe" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;overflow=hidden;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="50" y="590" width="160" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="comp-assets" value="&lt;b&gt;Assets&lt;/b&gt;&lt;hr&gt;Bootstrap 5.3 (CDN)&lt;br&gt;Tailwind CSS 4 (Vite)&lt;br&gt;FontAwesome 6.4 (CDN)&lt;br&gt;Vanilla JS + Axios" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;overflow=hidden;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="300" y="590" width="160" height="100" as="geometry" />
+        </mxColl>
+
+        <!-- === Bibliothèques externes === -->
+        <mxCell id="comp-libs" value="&lt;b&gt;Packages Externes&lt;/b&gt;&lt;hr&gt;&lt;b&gt;barryvdh/laravel-dompdf&lt;/b&gt;&lt;br&gt;  Génération PDF fiche projet&lt;br&gt;&lt;b&gt;endroid/qr-code&lt;/b&gt;&lt;br&gt;  Génération QR pour sessions&lt;br&gt;&lt;b&gt;laravel-lang/common&lt;/b&gt;&lt;br&gt;  Fichiers de langue Laravel" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;overflow=hidden;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="550" y="360" width="240" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- === Connexions === -->
+
+        <!-- Routes -> Middleware -->
+        <mxCell id="dep1" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="comp-routes" target="comp-mw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep1l" value="utilise" style="resizable=0;html=1;align=center;fontSize=9;" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="260" y="124" width="60" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Middleware -> Controllers -->
+        <mxCell id="dep2" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="comp-mw" target="comp-ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep2l" value="appelle" style="resizable=0;html=1;align=center;fontSize=9;" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="470" y="124" width="60" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Controllers -> Views -->
+        <mxCell id="dep3" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;fontSize=10;exitX=0;exitY=0.8;entryX=0.8;entryY=0;" edge="1" parent="1" source="comp-ctrl" target="comp-views">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep3l" value="retourne" style="resizable=0;html=1;align=center;fontSize=9;" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="310" y="230" width="60" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Controllers -> Models -->
+        <mxCell id="dep4" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;fontSize=10;exitX=1;exitY=0.3;entryX=0;entryY=0.3;" edge="1" parent="1" source="comp-ctrl" target="comp-models">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep4l" value="interroge" style="resizable=0;html=1;align=center;fontSize=9;" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="750" y="128" width="60" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Models -> DB -->
+        <mxCell id="dep5" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;fontSize=10;exitX=0.5;exitY=1;entryX=0.3;entryY=0;" edge="1" parent="1" source="comp-models" target="comp-db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep5l" value="persiste" style="resizable=0;html=1;align=center;fontSize=9;" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="880" y="200" width="60" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Controllers -> Libs -->
+        <mxCell id="dep6" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;fontSize=10;exitX=0.5;exitY=1;entryX=0.3;entryY=0;" edge="1" parent="1" source="comp-ctrl" target="comp-libs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep6l" value="utilise" style="resizable=0;html=1;align=center;fontSize=9;" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="620" y="280" width="60" height="20" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

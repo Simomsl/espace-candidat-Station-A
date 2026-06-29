@@ -1,0 +1,159 @@
+<mxfile host="app.diagrams.net" agent="OpenCode" version="24.0.2">
+  <diagram name="Diagramme de Classes" id="class-diagram">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ==================== CLASSE USER ==================== -->
+        <mxCell id="user" value="&lt;b&gt;User&lt;/b&gt;&lt;hr&gt;- id : bigint PK&lt;br&gt;- name : string&lt;br&gt;- email : string (unique)&lt;br&gt;- password : string (hashed)&lt;br&gt;- role : string [user|admin]&lt;hr&gt;+ getTrainingProgressAttribute() : float&lt;br&gt;+ progressForTraining(Training) : array" style="rounded=1;whiteSpace=wrap;html=1;align=left;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="240" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CLASSE CANDIDATURE ==================== -->
+        <mxCell id="candidature" value="&lt;b&gt;Candidature&lt;/b&gt;&lt;hr&gt;- id : bigint PK&lt;br&gt;- user_id : bigint FK (unique)&lt;br&gt;- program_id : bigint FK (nullable)&lt;br&gt;- project_name : string (nullable)&lt;br&gt;- full_name : string (nullable)&lt;br&gt;- address : text (nullable)&lt;br&gt;- cin : string (nullable)&lt;br&gt;- phone : string (nullable)&lt;br&gt;- email : string (nullable)&lt;br&gt;- birth_date : date (nullable)&lt;br&gt;- education_level : string (nullable)&lt;br&gt;- profession : string (nullable)&lt;br&gt;- thematics : json (nullable)&lt;br&gt;- avancement : string (nullable)&lt;br&gt;- statut_juridique : string (nullable)&lt;br&gt;- description : text (nullable)&lt;br&gt;- beneficiaires : text (nullable)&lt;br&gt;- realisations : text (nullable)&lt;br&gt;- budget_estimation : string (nullable)&lt;br&gt;- innovation_side : text (nullable)&lt;br&gt;- expectations : text (nullable)&lt;br&gt;- status : string [pending|accepted|rejected]&lt;br&gt;- note_admin : text (nullable)" style="rounded=1;whiteSpace=wrap;html=1;align=left;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="280" height="310" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CLASSE PROGRAM ==================== -->
+        <mxCell id="program" value="&lt;b&gt;Program&lt;/b&gt;&lt;hr&gt;- id : bigint PK&lt;br&gt;- title : string&lt;br&gt;- description : text&lt;br&gt;- image : string (nullable)" style="rounded=1;whiteSpace=wrap;html=1;align=left;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="420" y="40" width="200" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CLASSE TRAINING ==================== -->
+        <mxCell id="training" value="&lt;b&gt;Training&lt;/b&gt;&lt;hr&gt;- id : bigint PK&lt;br&gt;- title : string&lt;br&gt;- description : text (nullable)&lt;br&gt;- start_date : date&lt;br&gt;- total_sessions : integer (default 1)&lt;br&gt;- program_id : bigint FK (nullable)" style="rounded=1;whiteSpace=wrap;html=1;align=left;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="420" y="200" width="220" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CLASSE TRAINING SESSION ==================== -->
+        <mxCell id="trainingsession" value="&lt;b&gt;TrainingSession&lt;/b&gt;&lt;hr&gt;- id : bigint PK&lt;br&gt;- training_id : bigint FK&lt;br&gt;- session_number : integer&lt;br&gt;- session_date : datetime (nullable)&lt;br&gt;- qr_token : string (UUID, unique)&lt;hr&gt;+ getScanUrlAttribute() : string" style="rounded=1;whiteSpace=wrap;html=1;align=left;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="420" y="380" width="220" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CLASSE ATTENDANCE ==================== -->
+        <mxCell id="attendance" value="&lt;b&gt;Attendance&lt;/b&gt;&lt;hr&gt;- id : bigint PK&lt;br&gt;- user_id : bigint FK&lt;br&gt;- training_session_id : bigint FK&lt;br&gt;- scanned_at : timestamp&lt;br&gt;(UNIQUE: user_id + training_session_id)" style="rounded=1;whiteSpace=wrap;html=1;align=left;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="420" y="570" width="220" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CLASSE DOCUMENT ==================== -->
+        <mxCell id="document" value="&lt;b&gt;Document&lt;/b&gt;&lt;hr&gt;- id : bigint PK&lt;br&gt;- user_id : bigint FK&lt;br&gt;- title : string&lt;br&gt;- file : string (storage path)" style="rounded=1;whiteSpace=wrap;html=1;align=left;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="740" y="40" width="200" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CLASSE MESSAGE ==================== -->
+        <mxCell id="message" value="&lt;b&gt;Message&lt;/b&gt;&lt;hr&gt;- id : bigint PK&lt;br&gt;- sender_id : bigint FK&lt;br&gt;- receiver_id : bigint FK&lt;br&gt;- message : text&lt;br&gt;- is_read : boolean (default false)" style="rounded=1;whiteSpace=wrap;html=1;align=left;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="740" y="190" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CLASSE FEEDBACK ==================== -->
+        <mxCell id="feedback" value="&lt;b&gt;Feedback&lt;/b&gt;&lt;hr&gt;- id : bigint PK&lt;br&gt;- user_id : bigint FK&lt;br&gt;- message : text&lt;br&gt;- created_by : string (admin name)" style="rounded=1;whiteSpace=wrap;html=1;align=left;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="740" y="350" width="200" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CLASSE PIVOT ==================== -->
+        <mxCell id="pivot" value="&lt;b&gt;CandidatureTraining&lt;/b&gt;&lt;hr&gt;- id : bigint PK&lt;br&gt;- candidature_id : bigint FK&lt;br&gt;- training_id : bigint FK&lt;br&gt;(UNIQUE: candidature_id + training_id)" style="rounded=1;whiteSpace=wrap;html=1;align=left;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="420" y="740" width="220" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== RELATIONS ==================== -->
+
+        <!-- User 1 -- 1 Candidature -->
+        <mxCell id="r1" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.2;" edge="1" parent="1" source="user" target="candidature">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="280" y="100" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r1l1" value="1" style="resizable=0;html=1;align=left;verticalAlign=top;fontSize=10;" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="270" y="88" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="r1l2" value="1" style="resizable=0;html=1;align=right;verticalAlign=top;fontSize=10;" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="308" y="158" width="20" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Candidature N -- 1 Program -->
+        <mxCell id="r2" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" edge="1" parent="1" source="candidature" target="program">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r2l1" value="*" style="resizable=0;html=1;align=left;verticalAlign=top;fontSize=10;" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="318" y="300" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="r2l2" value="1" style="resizable=0;html=1;align=right;verticalAlign=top;fontSize=10;" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="412" y="80" width="20" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Program 1 -- N Training -->
+        <mxCell id="r3" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.3;" edge="1" parent="1" source="program" target="training">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r3l1" value="1" style="resizable=0;html=1;align=left;verticalAlign=top;fontSize=10;" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="618" y="78" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="r3l2" value="*" style="resizable=0;html=1;align=right;verticalAlign=top;fontSize=10;" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="412" y="200" width="20" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Training 1 -- N TrainingSession -->
+        <mxCell id="r4" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="training" target="trainingsession">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r4l1" value="1" style="resizable=0;html=1;align=right;verticalAlign=top;fontSize=10;" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="510" y="306" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="r4l2" value="*" style="resizable=0;html=1;align=left;verticalAlign=top;fontSize=10;" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="530" y="370" width="20" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- TrainingSession 1 -- N Attendance -->
+        <mxCell id="r5" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="trainingsession" target="attendance">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r5l1" value="1" style="resizable=0;html=1;align=right;verticalAlign=top;fontSize=10;" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="510" y="496" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="r5l2" value="*" style="resizable=0;html=1;align=left;verticalAlign=top;fontSize=10;" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="530" y="560" width="20" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- User 1 -- N Document -->
+        <mxCell id="r6" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.8;entryX=0;entryY=0.5;" edge="1" parent="1" source="user" target="document">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r6l1" value="1" style="resizable=0;html=1;align=right;verticalAlign=top;fontSize=10;" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="278" y="120" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="r6l2" value="*" style="resizable=0;html=1;align=left;verticalAlign=top;fontSize=10;" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="730" y="76" width="20" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- User 1 -- N Message (sender) -->
+        <mxCell id="r7" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.9;entryX=0;entryY=0.3;" edge="1" parent="1" source="user" target="message">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- User 1 -- N Feedback -->
+        <mxCell id="r8" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="user" target="feedback">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- User 1 -- N Attendance -->
+        <mxCell id="r9" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.7;" edge="1" parent="1" source="user" target="attendance">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Candidature * -- * Training (via pivot) -->
+        <mxCell id="r10" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="candidature" target="pivot">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r11" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="training" target="pivot">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Légende des relations -->
+        <mxCell id="legend" value="&lt;b&gt;Légende&lt;/b&gt;&lt;hr&gt;1 -- 1 : Relation un-à-un&lt;br&gt;1 -- * : Relation un-à-plusieurs&lt;br&gt;* -- * : Relation plusieurs-à-plusieurs" style="rounded=1;whiteSpace=wrap;html=1;align=left;" vertex="1" parent="1">
+          <mxGeometry x="740" y="520" width="200" height="80" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

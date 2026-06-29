@@ -1,0 +1,60 @@
+<mxfile host="app.diagrams.net" agent="OpenCode" version="24.0.2">
+  <diagram name="Deploiement" id="deployment">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Nœud : Client (Navigateur) -->
+        <mxCell id="node-client" value="&lt;b&gt;Client&lt;/b&gt;&lt;hr&gt;Navigateur Web&lt;br&gt;(Chrome, Firefox, Safari)&lt;br&gt;&lt;br&gt;&lt;i&gt;Blade + Bootstrap 5.3 +&lt;br&gt;Tailwind CSS 4 + Vanilla JS&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;dashed=0;verticalAlign=top;align=center;overflow=hidden;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="220" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="label-client" value="&lt;b&gt;&amp;laquo; device &amp;raquo;&lt;br&gt;Poste utilisateur" style="text;html=1;resizable=0;points=[];autosize=1;align=center;fontSize=10;verticalAlign=middle;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="180" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Nœud : Serveur Web -->
+        <mxCell id="node-server" value="&lt;b&gt;Serveur Web&lt;/b&gt;&lt;hr&gt;Apache (Docker)&lt;br&gt;&lt;br&gt;&lt;b&gt;Laravel 12&lt;/b&gt;&lt;br&gt;- Controllers&lt;br&gt;- Middleware (IsAdmin, SetLocale)&lt;br&gt;- Blade Views&lt;br&gt;- Routes (web.php)&lt;br&gt;&lt;br&gt;&lt;b&gt;Packages :&lt;/b&gt;&lt;br&gt;- barryvdh/laravel-dompdf&lt;br&gt;- endroid/qr-code&lt;br&gt;- laravel-lang/common" style="rounded=1;whiteSpace=wrap;html=1;dashed=0;verticalAlign=top;align=center;overflow=hidden;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="400" y="100" width="240" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="label-server" value="&lt;b&gt;&amp;laquo; server &amp;raquo;&lt;br&gt;Machine hôte (prod: Linux)" style="text;html=1;resizable=0;points=[];autosize=1;align=center;fontSize=10;verticalAlign=middle;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="400" y="80" width="200" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Nœud : Base de Données -->
+        <mxCell id="node-db" value="&lt;b&gt;Base de Données&lt;/b&gt;&lt;hr&gt;SQLite (dev)&lt;br&gt;MySQL (production)&lt;br&gt;&lt;br&gt;Tables :&lt;br&gt;users, candidatures,&lt;br&gt;programs, trainings,&lt;br&gt;training_sessions,&lt;br&gt;attendances, documents,&lt;br&gt;messages, feedbacks,&lt;br&gt;candidature_training" style="rounded=1;whiteSpace=wrap;html=1;dashed=0;verticalAlign=top;align=center;overflow=hidden;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="760" y="120" width="200" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="label-db" value="&lt;b&gt;&amp;laquo; database &amp;raquo;&lt;/b&gt;" style="text;html=1;resizable=0;points=[];autosize=1;align=center;fontSize=10;verticalAlign=middle;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="760" y="100" width="180" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Nœud : Stockage Fichiers -->
+        <mxCell id="node-storage" value="&lt;b&gt;Stockage Fichiers&lt;/b&gt;&lt;hr&gt;storage/app/public/&lt;br&gt;&lt;br&gt;Documents uploadés :&lt;br&gt;PDF, DOC, JPG, PNG&lt;br&gt;(max 5 Mo)&lt;br&gt;&lt;br&gt;Images programmes" style="rounded=1;whiteSpace=wrap;html=1;dashed=0;verticalAlign=top;align=center;overflow=hidden;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="760" y="440" width="200" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="label-storage" value="&lt;b&gt;&amp;laquo; file system &amp;raquo;&lt;/b&gt;" style="text;html=1;resizable=0;points=[];autosize=1;align=center;fontSize=10;verticalAlign=middle;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="760" y="420" width="180" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Connexions -->
+        <mxCell id="conn1" value="HTTPS" style="html=1;fontSize=10;" edge="1" parent="1" source="node-client" target="node-server">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn2" value="TCP 3306" style="html=1;fontSize=10;" edge="1" parent="1" source="node-server" target="node-db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn3" value="Système de fichiers" style="html=1;fontSize=10;" edge="1" parent="1" source="node-server" target="node-storage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Légende -->
+        <mxCell id="legend-title" value="&lt;b&gt;Protocoles&lt;/b&gt;" style="text;html=1;resizable=0;points=[];autosize=1;align=left;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="400" width="100" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

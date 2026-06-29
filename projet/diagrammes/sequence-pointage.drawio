@@ -1,0 +1,121 @@
+<mxfile host="app.diagrams.net" agent="OpenCode" version="24.0.2">
+  <diagram name="Sequence Pointage QR" id="sequence-pointage">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Lifelines -->
+        <mxCell id="ll-candidat" value="Candidat" style="shape=umlLifeline;perimeter=urLifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;expand=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="40" width="80" height="680" as="geometry">
+            <mxRectangle x="30" y="40" width="80" height="680" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll-nav" value="Navigateur" style="shape=umlLifeline;perimeter=urLifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;expand=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="200" y="40" width="80" height="680" as="geometry">
+            <mxRectangle x="200" y="40" width="80" height="680" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll-controller" value="AttendanceController" style="shape=umlLifeline;perimeter=urLifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;expand=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="400" y="40" width="120" height="680" as="geometry">
+            <mxRectangle x="400" y="40" width="120" height="680" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll-bd" value="Base de données" style="shape=umlLifeline;perimeter=urLifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;expand=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="640" y="40" width="100" height="680" as="geometry">
+            <mxRectangle x="640" y="40" width="100" height="680" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- === Phase : Admin crée la formation === -->
+        <mxCell id="ph1" value="&lt;b&gt;Phase 1 : Admin crée la formation&lt;/b&gt;" style="text;html=1;resizable=0;points=[];autosize=1;align=center;fontStyle=1;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="280" y="70" width="240" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m1" value="1. POST /admin/trainings&#10;   (titre, nb sessions)" style="html=1;exitX=0.5;exitY=0.5;entryX=0.5;entryY=0.5;" edge="1" parent="1" source="ll-controller" target="ll-controller">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m2" value="2. INSERT training" style="html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ll-controller" target="ll-bd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m3" value="3. Pour chaque session :&#10;   INSERT + UUID qr_token" style="html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ll-controller" target="ll-bd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m4" value="4. OK" style="html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;dashed=1;" edge="1" parent="1" source="ll-bd" target="ll-controller">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m5" value="5. Admin assigne candidats" style="html=1;exitX=0.5;exitY=0.5;entryX=0.5;entryY=0.5;" edge="1" parent="1" source="ll-controller" target="ll-controller">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- === Phase : Candidat scanne QR === -->
+        <mxCell id="ph2" value="&lt;b&gt;Phase 2 : Candidat scanne le QR&lt;/b&gt;" style="text;html=1;resizable=0;points=[];autosize=1;align=center;fontStyle=1;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="280" y="300" width="240" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m6" value="6. Scanne QR / visite URL" style="html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ll-candidat" target="ll-nav">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m7" value="7. GET /scan/{token}" style="html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ll-nav" target="ll-controller">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m8" value="8. Vérifie token" style="html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ll-controller" target="ll-bd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m9" value="9. Session valide" style="html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;dashed=1;" edge="1" parent="1" source="ll-bd" target="ll-controller">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m10" value="10. Affiche page pointage&#10;    (formulaire CIN)" style="html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="ll-controller" target="ll-nav">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m11" value="11. Page pointage" style="html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="ll-nav" target="ll-candidat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m12" value="12. Saisit son CIN" style="html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ll-candidat" target="ll-nav">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m13" value="13. POST /scan/{token}&#10;    (CIN)" style="html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ll-nav" target="ll-controller">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m14" value="14. Cherche User par CIN" style="html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ll-controller" target="ll-bd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m15" value="15. User trouvé" style="html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;dashed=1;" edge="1" parent="1" source="ll-bd" target="ll-controller">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m16" value="16. Vérifie inscription&#10;    à la formation" style="html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ll-controller" target="ll-bd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m17" value="17. Inscrit" style="html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;dashed=1;" edge="1" parent="1" source="ll-bd" target="ll-controller">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m18" value="18. INSERT Attendance" style="html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ll-controller" target="ll-bd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="alt" value="[UNIQUE] Empêche doublon" style="html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;dashed=1;" edge="1" parent="1" source="ll-bd" target="ll-controller">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m19" value="19. Page succès pointage" style="html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="ll-controller" target="ll-nav">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m20" value="20. Confirmation" style="html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="ll-nav" target="ll-candidat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

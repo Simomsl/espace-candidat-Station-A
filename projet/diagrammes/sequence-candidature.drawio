@@ -1,0 +1,107 @@
+<mxfile host="app.diagrams.net" agent="OpenCode" version="24.0.2">
+  <diagram name="Sequence Candidature" id="sequence-candidature">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Lifelines -->
+        <mxCell id="ll-candidat" value="Candidat" style="shape=umlLifeline;perimeter=urLifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;expand=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="80" height="600" as="geometry">
+            <mxRectangle x="40" y="40" width="80" height="600" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll-nav" value="Navigateur" style="shape=umlLifeline;perimeter=urLifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;expand=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="260" y="40" width="80" height="600" as="geometry">
+            <mxRectangle x="260" y="40" width="80" height="600" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll-controller" value="ProjectController" style="shape=umlLifeline;perimeter=urLifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;expand=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="480" y="40" width="100" height="600" as="geometry">
+            <mxRectangle x="480" y="40" width="100" height="600" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll-bd" value="Base de données" style="shape=umlLifeline;perimeter=urLifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;expand=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="700" y="40" width="100" height="600" as="geometry">
+            <mxRectangle x="700" y="40" width="100" height="600" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Messages -->
+        <mxCell id="m1" value="1. Accède à /mon-projet" style="html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ll-candidat" target="ll-nav">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m2" value="2. GET /dashboard/mon-projet" style="html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ll-nav" target="ll-controller">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m3" value="3. Récupère candidature" style="html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ll-controller" target="ll-bd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m4" value="4. Retourne données" style="html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;dashed=1;" edge="1" parent="1" source="ll-bd" target="ll-controller">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m5" value="5. Affiche formulaire" style="html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="ll-controller" target="ll-nav">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m6" value="6. Remplit et soumet" style="html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ll-candidat" target="ll-nav">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m7" value="7. POST /sauvegarder &#10;   (données formulaire)" style="html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ll-nav" target="ll-controller">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m8" value="8. Valide et persiste" style="html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ll-controller" target="ll-bd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m9" value="9. Confirmation" style="html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;dashed=1;" edge="1" parent="1" source="ll-bd" target="ll-controller">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m10" value="10. Redirige + message succès" style="html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="ll-controller" target="ll-nav">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m11" value="11. Page mise à jour" style="html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="ll-nav" target="ll-candidat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- === Sous-séquence : Téléchargement PDF === -->
+        <mxCell id="sd1" value="&lt;b&gt;Téléchargement PDF&lt;/b&gt;" style="text;html=1;resizable=0;points=[];autosize=1;align=center;fontStyle=1;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="380" y="480" width="160" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m12" value="12. Clic Télécharger PDF" style="html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ll-candidat" target="ll-nav">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m13" value="13. GET /telecharger" style="html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ll-nav" target="ll-controller">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m14" value="14. Récupère candidature" style="html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ll-controller" target="ll-bd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m15" value="15. Retourne données" style="html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;dashed=1;" edge="1" parent="1" source="ll-bd" target="ll-controller">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m16" value="16. Génère PDF (dompdf)" style="html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="ll-controller" target="ll-nav">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m17" value="17. Télécharge PDF" style="html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="ll-nav" target="ll-candidat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,141 @@
+<mxfile host="app.diagrams.net" agent="OpenCode" version="24.0.2">
+  <diagram name="Activite Candidature" id="activity-candidature">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Début -->
+        <mxCell id="start" value="" style="ellipse;fillColor=#000000;html=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="20" width="20" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Inscription -->
+        <mxCell id="act1" value="S'inscrire sur la plateforme" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="70" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="start" target="act1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Connexion -->
+        <mxCell id="act2" value="Se connecter" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="150" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="act1" target="act2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Remplir fiche projet -->
+        <mxCell id="act3" value="Remplir la fiche projet&#10;(formulaire INDH)" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="240" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="act2" target="act3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Sauvegarder -->
+        <mxCell id="act4" value="Sauvegarder la fiche" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="340" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="act3" target="act4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Upload documents -->
+        <mxCell id="act5" value="Uploader les documents&#10;justificatifs" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="430" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="act4" target="act5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Barrière (fork) : Admin et Candidat -->
+        <mxCell id="fork1" value="" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="530" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="f6" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="act5" target="fork1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ---- SWIMLANE CANDIDAT ---- -->
+        <mxCell id="swim-c" value="&lt;b&gt;Candidat&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;verticalAlign=top;align=center;startSize=30;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="600" width="380" height="280" as="geometry" />
+        </mxCell>
+
+        <!-- ---- SWIMLANE ADMIN ---- -->
+        <mxCell id="swim-a" value="&lt;b&gt;Administrateur&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;verticalAlign=top;align=center;startSize=30;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="420" y="600" width="380" height="280" as="geometry" />
+        </mxCell>
+
+        <!-- Côté candidat -->
+        <mxCell id="act-c1" value="Consulter le statut&#10;de sa candidature" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="650" width="140" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="f7" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="fork1" target="act-c1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="act-c2" value="Échanger avec&#10;l'administration" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="740" width="140" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="f8" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="act-c1" target="act-c2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Côté admin -->
+        <mxCell id="act-a1" value="Examiner la candidature" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="650" width="140" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="f9" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="fork1" target="act-a1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="act-a2" value="Décision" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="470" y="740" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="f10" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="act-a1" target="act-a2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Branches décision -->
+        <mxCell id="act-a3" value="Accepter (+ note)" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="730" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="f11" value="Accepté" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="act-a2" target="act-a3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="act-a4" value="Rejeter (+ motif)" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="810" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="f12" value="Rejeté" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="act-a2" target="act-a4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Affectation programme -->
+        <mxCell id="act-a5" value="Affecter un programme&#10;d'incubation" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="830" width="140" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="f13" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="act-a3" target="act-a5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Fin -->
+        <mxCell id="end" value="Candidature traitée" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="950" width="140" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="f14" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="act-a5" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f15" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="act-a4" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f16" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="act-c2" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
